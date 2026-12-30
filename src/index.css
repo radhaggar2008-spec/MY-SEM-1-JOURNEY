@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #ecf2fa;
+  --color-surface: #ffffff;
+  --color-ink: #0f1f3d;
+  --color-muted: #3e5270;
+  --color-hairline: #cbd8ec;
+  --color-accent: #1e40af;
+  --color-accent-hover: #1e3a8a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Layered midnight-to-royal blue editorial surface */
+.hero-blue-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1c3b;
+  background-image:
+    radial-gradient(circle at 86% 16%, rgba(96, 165, 250, 0.34), transparent 44%),
+    radial-gradient(circle at 6% 86%, rgba(30, 64, 175, 0.52), transparent 50%),
+    radial-gradient(circle at 52% 110%, rgba(37, 99, 235, 0.28), transparent 45%),
+    linear-gradient(132deg, #07142b 0%, #0f244a 46%, #1e40af 100%);
+}
+
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 72% at 62% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 62% 35%, #000 35%, transparent 100%);
+}
+
+/* Refined blue-tinted surface elevation for interactive cards */
+.card-lift {
+  box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04), 0 4px 14px -6px rgba(30, 64, 175, 0.06);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(15, 36, 74, 0.16), 0 4px 10px -4px rgba(30, 64, 175, 0.08);
+}
+
+.shadow-editorial {
+  box-shadow:
+    0 24px 60px -20px rgba(7, 20, 43, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes reelPan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.reel-kenburns {
+  animation: reelPan 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .reel-kenburns {
+    animation: none;
+  }
+
+  .card-lift,
+  .card-lift:hover {
+    transform: none;
+    transition: border-color 150ms ease;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  header,
+  .no-print,
+  .marquee-strip,
+  .hero-grid-overlay {
+    display: none !important;
+  }
+
+  body,
+  html,
+  .hero-blue-surface {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .hero-blue-surface * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .card-lift,
+  .shadow-editorial {
+    box-shadow: none !important;
+  }
+
+  section {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    break-inside: avoid;
+  }
+}
